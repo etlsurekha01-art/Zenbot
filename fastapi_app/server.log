@@ -1,0 +1,13 @@
+nohup: ignoring input
+INFO:     Will watch for changes in these directories: ['/home/labuser/Zenbot']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [37940] using WatchFiles
+INFO:     Started server process [38025]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:50464 - "GET /zenbot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49736 - "GET /zenbot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49756 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53216 - "POST /api/query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53292 - "GET /zenbot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33144 - "POST /api/query HTTP/1.1" 200 OK

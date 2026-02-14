@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZenithSteel — ZenBot Assistant</title>
+    <style>
+      :root{--accent:#0b5ed7;--muted:#6c757d}
+      body{font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif;margin:0;background:#f4f6f8;color:#111}
+      .container{max-width:900px;margin:32px auto;padding:24px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(3,10,18,0.06)}
+      header{display:flex;align-items:center;gap:16px}
+      .logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#073b8a);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+      h1{margin:0;font-size:20px}
+      p.lead{color:var(--muted);margin:6px 0 18px}
+      textarea{width:100%;min-height:120px;padding:12px;border:1px solid #e6e9ee;border-radius:6px;font-size:14px}
+      .row{display:flex;gap:12px;align-items:center}
+      .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:6px;border:none;cursor:pointer}
+      .meta{margin-top:12px;color:var(--muted);font-size:13px}
+      .answer{margin-top:18px;padding:14px;background:#f8f9fb;border-radius:6px;border:1px solid #eef2f6}
+      footer{margin-top:18px;color:var(--muted);font-size:12px}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo">ZS</div>
+        <div>
+          <h1>ZenithSteel — ZenBot Assistant</h1>
+          <p class="lead">Official internal assistant for product specs, pricing, delivery and discounts (uses company records only).</p>
+        </div>
+      </header>
+
+      <form id="zenform">
+        <label for="q"><strong>Ask a question (e.g., "Yield strength of 10mm Fe 550D")</strong></label>
+        <textarea id="q" name="query" placeholder="Type your question here"></textarea>
+        <div style="margin-top:12px" class="row">
+          <button class="btn" type="submit">Ask ZenBot</button>
+          <div class="meta">Responses use only `/home/labuser/Zenbot/zenith_product.txt`. If data missing, reply will state it.</div>
+        </div>
+      </form>
+
+      <div id="result" class="answer" style="display:none"></div>
+
+      <footer>
+        <div>API endpoint: <code>/api/query</code> (POST form field `query`)</div>
+        <div style="margin-top:6px">Key presence endpoint: <code>/api/key-status</code></div>
+      </footer>
+    </div>
+
+    <script>
+      const form = document.getElementById('zenform');
+      const result = document.getElementById('result');
+      form.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const q = document.getElementById('q').value.trim();
+        if(!q) return;
+        result.style.display = 'block'; result.textContent = 'Loading...';
+        try{
+          const fd = new FormData(); fd.append('query', q);
+          const res = await fetch('/api/query', {method:'POST', body: fd});
+          const data = await res.json();
+          result.textContent = data.answer;
+        }catch(err){ result.textContent = 'Error contacting server'; }
+      });
+    </script>
+  </body>
+</html>

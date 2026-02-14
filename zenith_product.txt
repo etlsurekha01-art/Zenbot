@@ -1,0 +1,42 @@
+Company: ZenithSteel Industries
+
+Product: TMT Bar Fe 550D
+Standard: IS 1786:2008
+Yield Strength:
+- 8mm: 565 N/mm²
+- 10mm: 565 N/mm²
+- 12mm: 565 N/mm²
+- 16mm: 565 N/mm²
+
+Ductility: High elongation grade
+Usage: High-rise buildings, highways, bridges
+
+Product: TMT Bar Fe 500
+Yield Strength: 500 N/mm²
+
+ZenithSteel Official Pricing (Updated Jan 2026)
+
+TMT Bar Prices (per MT):
+- 8mm: ₹51,800 per MT
+- 10mm: ₹52,200 per MT
+- 12mm: ₹52,500 per MT
+- 16mm: ₹53,000 per MT
+
+Note:
+Previous 2025 average price: ₹48,000 per MT
+Prices are subject to market fluctuations
+
+Delivery Timelines:
+
+Kolkata: 2-3 business days
+Ranchi: 5-7 business days
+Patna: 4-6 business days
+Delhi: 6-8 business days
+
+Bulk orders (>100 MT) may require 2 additional days.
+Discount Policy:
+
+- Orders above 200 MT: 2% discount
+- Orders above 500 MT: 3.5% discount
+- Special government projects: case-by-case approval
+- Sales reps cannot promise discounts beyond 3.5% without manager approval.
